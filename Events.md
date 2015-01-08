@@ -48,7 +48,7 @@ DELETE /api/events/:id
 ### Invite someone to an event
 
 ```
-POST /api/event/:id/invite
+POST /api/events/:id/invite
 ```
 
 ##### Request
@@ -58,7 +58,7 @@ POST /api/event/:id/invite
 ### Get event tags
 
 ```
-GET /api/event/:id/tags
+GET /api/events/:id/tags
 ```
 
 ##### Response
@@ -66,7 +66,7 @@ GET /api/event/:id/tags
 ### Add tags to an event
 
 ```
-PUT /api/event/:id/tags
+PUT /api/events/:id/tags
 ```
 
 ##### Request
@@ -76,7 +76,7 @@ PUT /api/event/:id/tags
 ### Delete tags
 
 ```
-DELETE /api/event/:id/tags
+DELETE /api/events/:id/tags
 ```
 
 ##### Response
@@ -84,7 +84,7 @@ DELETE /api/event/:id/tags
 ### Get all reminders
 
 ```
-GET /api/event/:id/reminders
+GET /api/events/:id/reminders
 ```
 
 ##### Response
@@ -92,7 +92,7 @@ GET /api/event/:id/reminders
 ### Create a reminder
 
 ```
-POST /api/event/:id/reminders
+POST /api/events/:id/reminders
 ```
 
 ##### Request
@@ -102,7 +102,7 @@ POST /api/event/:id/reminders
 ### Delete a reminder
 
 ```
-DELETE /api/event/:id/reminders
+DELETE /api/events/:id/reminders
 ```
 
 ##### Response

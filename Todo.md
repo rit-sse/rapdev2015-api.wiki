@@ -1,0 +1,135 @@
+### Get all todos
+
+```
+GET /api/todos
+```
+
+##### Parameters
+
+##### Response
+
+
+### Create an todo
+
+```
+POST /api/todos
+```
+
+##### Request
+
+##### Response
+
+### Get an todo
+
+```
+GET /api/todos/:id
+```
+
+##### Response
+
+### Update an todo
+
+```
+PUT /api/todos/:id
+```
+
+##### Request
+
+##### Response
+
+### Delete an todo
+
+```
+DELETE /api/todos/:id
+```
+
+##### Response
+
+### Complete a todo
+
+```
+PUT /api/todos/:id/complete
+```
+
+##### Response
+
+### Reopen a todo
+
+```
+PUT /api/todos/:id/reopen
+```
+
+##### Response
+
+### Get all subtasks
+
+```
+GET /api/todos/:id/subtasks
+```
+
+##### Parameters
+
+##### Response
+
+### Create a subtask
+
+```
+POST /api/todos/:id/subtasks
+```
+
+##### Request
+
+##### Response
+
+### Get todo tags
+
+```
+GET /api/todos/:id/tags
+```
+
+##### Response
+
+### Add tags to an todo
+
+```
+PUT /api/todos/:id/tags
+```
+
+##### Request
+
+##### Response
+
+### Delete tags
+
+```
+DELETE /api/todos/:id/tags
+```
+
+##### Response
+
+### Get all reminders
+
+```
+GET /api/todos/:id/reminders
+```
+
+##### Response
+
+### Create a reminder
+
+```
+POST /api/todos/:id/reminders
+```
+
+##### Request
+
+##### Response
+
+### Delete a reminder
+
+```
+DELETE /api/todos/:id/reminders
+```
+
+##### Response
+

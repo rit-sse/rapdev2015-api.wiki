@@ -1,4 +1,4 @@
-### Get All Events
+### Get All events
 
 ```
 GET /api/events
@@ -9,7 +9,7 @@ GET /api/events
 ##### Response
 
 
-### Create an Event
+### Create an event
 
 ```
 POST /api/events
@@ -81,7 +81,7 @@ DELETE /api/event/:id/tags
 
 ##### Response
 
-### Get all Reminders
+### Get all reminders
 
 ```
 GET /api/event/:id/reminders

@@ -1,4 +1,4 @@
-### Get All events
+### Get all events
 
 ```
 GET /api/events

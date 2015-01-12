@@ -4,8 +4,6 @@
 GET /api/tags
 ```
 
-##### Parameters
-
 ##### Response
 
 ```json
@@ -69,7 +67,7 @@ PUT /api/tags/:id
 
 | Field | Type| Description|
 |-------|-----|------------|
-| `id` | `number`| **Required**. The id of the tag |
+| `id` | `number`| The id of the tag |
 
 ##### Request
 
@@ -98,7 +96,7 @@ DELETE /api/tags/:id
 
 | Field | Type| Description|
 |-------|-----|------------|
-| `id` | `number`| **Required**. The id of the tag |
+| `id` | `number`| The id of the tag |
 
 ##### Response
 

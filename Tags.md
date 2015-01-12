@@ -28,8 +28,8 @@ POST /api/tags
 
 | Field | Type| Description|
 |-------|-----|------------|
-| 'name' | 'string' | **required**.  The name of the tag |
-| 'color' | 'string' | **required**.  The hex color code for the tag |
+| `name` | `string` | **required**.  The name of the tag |
+| `color` | `string` | **required**.  The hex color code for the tag |
 
 ##### Response
 
@@ -74,7 +74,7 @@ PUT /api/tags/:id
 | Field | Type| Description|
 |-------|-----|------------|
 | `name` | `string`| **Required**. The name of the tag|
-| 'color' | 'string' | **required**.  The hex color code for the tag |
+| `color` | `string` | **required**.  The hex color code for the tag |
 
 ##### Response
 

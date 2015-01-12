@@ -8,7 +8,7 @@ GET /api/tags
 
 ##### Response
 
-'''json
+```json
 [{
   "id": 1,
   "name": "Example Tag",
@@ -18,7 +18,7 @@ GET /api/tags
   "name": "Great Tag",
   "color": "ff8100"
 }]
-'''
+```
 
 ### Create an tag
 

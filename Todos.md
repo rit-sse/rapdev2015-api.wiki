@@ -9,22 +9,22 @@ GET /api/todos
 ##### Response
 
 ```json
-  [{
-    "id": 1,
-    "name": "Example Todo",
-    "dueDate": "2015-12-31",
-    "completed": true,
-    "lapseTime": 30,
-    "parentId": 2
-  },
-  {
-    "id": 2,
-    "name": "Example Parent Todo",
-    "dueDate": "2015-12-31",
-    "completed": true,
-    "lapseTime": 30,
-    "parentId": 0
-  }]
+[{
+  "id": 1,
+  "name": "Example Todo",
+  "dueDate": "2015-12-31",
+  "completed": true,
+  "lapseTime": 30,
+  "parentId": 2
+},
+{
+  "id": 2,
+  "name": "Example Parent Todo",
+  "dueDate": "2015-12-31",
+  "completed": true,
+  "lapseTime": 30,
+  "parentId": 0
+}]
 ```
 
 ### Create an todo
@@ -43,14 +43,14 @@ POST /api/todos
 ##### Response
 
 ```json
-  {
-    "id": 1,
-    "name": "Example Todo",
-    "dueDate": "2015-12-31",
-    "completed": false,
-    "lapseTime": 30,
-    "parentId": 0
-  }
+{
+  "id": 1,
+  "name": "Example Todo",
+  "dueDate": "2015-12-31",
+  "completed": false,
+  "lapseTime": 30,
+  "parentId": 0
+}
 ```
 
 ### Get an todo
@@ -68,14 +68,14 @@ GET /api/todos/:id
 ##### Response
 
 ```json
-  {
-    "id": 1,
-    "name": "Example Todo",
-    "dueDate": "2015-12-31",
-    "completed": true,
-    "lapseTime": 30,
-    "parentId": 2
-  }
+{
+  "id": 1,
+  "name": "Example Todo",
+  "dueDate": "2015-12-31",
+  "completed": true,
+  "lapseTime": 30,
+  "parentId": 2
+}
 ```
 
 ### Update an todo
@@ -100,14 +100,14 @@ PUT /api/todos/:id
 ##### Response
 
 ```json
-  {
-    "id": 1,
-    "name": "Example Todo",
-    "dueDate": "2015-12-31",
-    "completed": false,
-    "lapseTime": 30,
-    "parentId": 0
-  }
+{
+  "id": 1,
+  "name": "Example Todo",
+  "dueDate": "2015-12-31",
+  "completed": false,
+  "lapseTime": 30,
+  "parentId": 0
+}
 ```
 
 ### Delete an todo
@@ -141,14 +141,14 @@ PUT /api/todos/:id/complete
 
 ##### Response
 ```json
-  {
-    "id": 1,
-    "name": "Example Todo",
-    "dueDate": "2015-12-31",
-    "completed": true,
-    "lapseTime": 30,
-    "parentId": 0
-  }
+{
+  "id": 1,
+  "name": "Example Todo",
+  "dueDate": "2015-12-31",
+  "completed": true,
+  "lapseTime": 30,
+  "parentId": 0
+}
 ```
 
 ### Reopen a todo
@@ -165,14 +165,15 @@ PUT /api/todos/:id/reopen
 
 ##### Response
 ```json
-  {
-    "id": 1,
-    "name": "Example Todo",
-    "dueDate": "2015-12-31",
-    "completed": false,
-    "lapseTime": 30,
-    "parentId": 0
-  }
+{
+  "id": 1,
+  "name": "Example Todo",
+  "dueDate": "2015-12-31",
+  "completed": false,
+  "lapseTime": 30,
+  "parentId": 0
+}
+```
 
 ### Get all subtasks
 
@@ -188,22 +189,22 @@ GET /api/todos/:id/subtasks
 ##### Response
 
 ```json
-  [{
-    "id": 1,
-    "name": "Example Todo",
-    "dueDate": "2015-12-31",
-    "completed": true,
-    "lapseTime": 30,
-    "parentId": 3
-  },
-  {
-    "id": 2,
-    "name": "Example Todo",
-    "dueDate": "2015-12-31",
-    "completed": true,
-    "lapseTime": 30,
-    "parentId": 3
-  }]
+[{
+  "id": 1,
+  "name": "Example Todo",
+  "dueDate": "2015-12-31",
+  "completed": true,
+  "lapseTime": 30,
+  "parentId": 3
+},
+{
+  "id": 2,
+  "name": "Example Todo",
+  "dueDate": "2015-12-31",
+  "completed": true,
+  "lapseTime": 30,
+  "parentId": 3
+}]
 ```
 
 ### Create a subtask
@@ -227,14 +228,14 @@ POST /api/todos/:id/subtasks
 ##### Response
 
 ```json
-  {
-    "id": 2,
-    "name": "Example Todo",
-    "dueDate": "2015-12-31",
-    "completed": false,
-    "lapseTime": 30,
-    "parentId": 1
-  }
+{
+  "id": 2,
+  "name": "Example Todo",
+  "dueDate": "2015-12-31",
+  "completed": false,
+  "lapseTime": 30,
+  "parentId": 1
+}
 ```
 
 ### Get todo tags
@@ -251,14 +252,14 @@ GET /api/todos/:id/tags
 ##### Response
 
 ```json
-  [{
-    "name": "Projects",
-    "color": "#0000FF"
-  },
-  {
-    "name": "School",
-    "color": "#00FF00"
-  }]
+[{
+  "name": "Projects",
+  "color": "#0000FF"
+},
+{
+  "name": "School",
+  "color": "#00FF00"
+}]
 ```
 
 ### Add a tag to an todo
@@ -321,14 +322,14 @@ GET /api/todos/:id/reminders
 ##### Response
 
 ```json
-  [{
-    "type": "Email",
-    "minutesBefore": 30
-  },
-  {
-    "type": "Email",
-    "minutesBefore": 10
-  }]
+[{
+  "type": "Email",
+  "minutesBefore": 30
+},
+{
+  "type": "Email",
+  "minutesBefore": 10
+}]
 ```
 
 ### Create a reminder
@@ -367,5 +368,5 @@ DELETE /api/todos/:id/reminders
 
 ##### Response
 ```json
-{}
+{ }
 ```

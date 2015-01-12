@@ -34,14 +34,12 @@ POST /api/todos
 ```
 
 ##### Request
-```json
-  {
-    "name": "Example Todo",
-    "dueDate": "2015-12-31",
-    "completed": true,
-    "lapseTime": 30
-  }
-```
+
+| Field | Type| Description|
+|-------|-----|------------|
+| `name` | `string`| **Required**. The name of the todo|
+| `dueDate` | `date` | The due date |
+| `time` | `number` | The length of time it will take in minutes|
 
 ##### Response
 ```json
@@ -49,7 +47,7 @@ POST /api/todos
     "id": 1,
     "name": "Example Todo",
     "dueDate": "2015-12-31",
-    "completed": true,
+    "completed": false,
     "lapseTime": 30,
     "parent_id": 0
   }

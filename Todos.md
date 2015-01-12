@@ -39,7 +39,6 @@ POST /api/todos
 |-------|-----|------------|
 | `name` | `string`| **Required**. The name of the todo|
 | `dueDate` | `date` | The due date |
-| `time` | `number` | The length of time it will take in minutes|
 
 ##### Response
 
@@ -97,7 +96,6 @@ PUT /api/todos/:id
 |-------|-----|------------|
 | `name` | `string`| **Required**. The name of the todo|
 | `dueDate` | `date` | The due date |
-| `time` | `number` | The length of time it will take in minutes|
 
 ##### Response
 
@@ -225,7 +223,6 @@ POST /api/todos/:id/subtasks
 |-------|-----|------------|
 | `name` | `string`| **Required**. The name of the todo|
 | `dueDate` | `date` | The due date |
-| `time` | `number` | The length of time it will take in minutes|
 
 ##### Response
 
@@ -246,25 +243,69 @@ POST /api/todos/:id/subtasks
 GET /api/todos/:id/tags
 ```
 
+##### Parameters
+| Field | Type| Description|
+|-------|-----|------------|
+| `id` | `number`| **Required**. The id of the todo|
+
 ##### Response
 
-### Add tags to an todo
+```json
+  [{
+    "name": "Projects",
+    "color": "#0000FF"
+  },
+  {
+    "name": "School",
+    "color": "#00FF00"
+  }]
+```
+
+### Add a tag to an todo
 
 ```
-PUT /api/todos/:id/tags
+PUT /api/todos/:id/tags/add
 ```
+##### Parameters
+| Field | Type| Description|
+|-------|-----|------------|
+| `id` | `number`| **Required**. The id of the todo|
 
 ##### Request
+| Field | Type| Description|
+|-------|-----|------------|
+| `tagId` | `number`| **Required**. The id of the todo|
 
 ##### Response
 
-### Delete tags
+```json
+{
+  "added": true
+}
+```
+
+### Revove a tag to a todo
 
 ```
-DELETE /api/todos/:id/tags
+PUT /api/todos/:id/tags/remove
 ```
+##### Parameters
+| Field | Type| Description|
+|-------|-----|------------|
+| `id` | `number`| **Required**. The id of the todo|
+
+##### Request
+| Field | Type| Description|
+|-------|-----|------------|
+| `tagId` | `number`| **Required**. The id of the todo|
 
 ##### Response
+
+```json
+{
+  "removed": true
+}
+```
 
 ### Get all reminders
 
@@ -272,17 +313,46 @@ DELETE /api/todos/:id/tags
 GET /api/todos/:id/reminders
 ```
 
+##### Parameters
+| Field | Type| Description|
+|-------|-----|------------|
+| `id` | `number`| **Required**. The id of the todo|
+
 ##### Response
+
+```json
+  [{
+    "type": "Email",
+    "minutesBefore": 30
+  },
+  {
+    "type": "Email",
+    "minutesBefore": 10
+  }]
+```
 
 ### Create a reminder
 
 ```
 POST /api/todos/:id/reminders
 ```
+##### Parameters
+| Field | Type| Description|
+|-------|-----|------------|
+| `id` | `number`| **Required**. The id of the todo|
 
 ##### Request
+| Field | Type| Description|
+|-------|-----|------------|
+| `type` | `string`| **Required**. The type of reminder|
+| `minutesBefore` | `number`| **Required**. The minutes before the todo for the reminder|
 
 ##### Response
+```json
+{
+  "added": true
+}
+```
 
 ### Delete a reminder
 
@@ -290,5 +360,12 @@ POST /api/todos/:id/reminders
 DELETE /api/todos/:id/reminders
 ```
 
-##### Response
+##### Parameters
+| Field | Type| Description|
+|-------|-----|------------|
+| `id` | `number`| **Required**. The id of the todo|
 
+##### Response
+```json
+{}
+```

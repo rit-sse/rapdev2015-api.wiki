@@ -8,6 +8,24 @@ GET /api/todos
 
 ##### Response
 
+```json
+  [{
+    "id": 1,
+    "name": "Example Todo",
+    "dueDate": "2015-12-31",
+    "completed": true,
+    "lapseTime": 30,
+    "parent_id": 2
+  },
+  {
+    "id": 2,
+    "name": "Example Parent Todo",
+    "dueDate": "2015-12-31",
+    "completed": true,
+    "lapseTime": 30,
+    "parent_id": 0
+  }]
+```
 
 ### Create an todo
 
@@ -16,8 +34,26 @@ POST /api/todos
 ```
 
 ##### Request
+```json
+  {
+    "name": "Example Todo",
+    "dueDate": "2015-12-31",
+    "completed": true,
+    "lapseTime": 30
+  }
+```
 
 ##### Response
+```json
+  {
+    "id": 1,
+    "name": "Example Todo",
+    "dueDate": "2015-12-31",
+    "completed": true,
+    "lapseTime": 30,
+    "parent_id": 0
+  }
+```
 
 ### Get an todo
 

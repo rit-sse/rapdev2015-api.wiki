@@ -12,7 +12,7 @@ POST /api/invites/:id/accept
 
 ##### Response
 
-json```
+```json
 {}
 ```
 
@@ -29,6 +29,6 @@ POST /api/invites/:id/decline
 
 ##### Response
 
-json```
+```json
 {}
 ```

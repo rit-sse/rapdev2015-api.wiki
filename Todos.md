@@ -135,8 +135,23 @@ DELETE /api/todos/:id
 ```
 PUT /api/todos/:id/complete
 ```
+##### Parameters
+
+| Field | Type| Description|
+|-------|-----|------------|
+| `id` | `number`| **Required**. The id of the todo|
 
 ##### Response
+```json
+  {
+    "id": 1,
+    "name": "Example Todo",
+    "dueDate": "2015-12-31",
+    "completed": true,
+    "lapseTime": 30,
+    "parentId": 0
+  }
+```
 
 ### Reopen a todo
 
@@ -144,7 +159,22 @@ PUT /api/todos/:id/complete
 PUT /api/todos/:id/reopen
 ```
 
+##### Parameters
+
+| Field | Type| Description|
+|-------|-----|------------|
+| `id` | `number`| **Required**. The id of the todo|
+
 ##### Response
+```json
+  {
+    "id": 1,
+    "name": "Example Todo",
+    "dueDate": "2015-12-31",
+    "completed": false,
+    "lapseTime": 30,
+    "parentId": 0
+  }
 
 ### Get all subtasks
 
@@ -153,8 +183,30 @@ GET /api/todos/:id/subtasks
 ```
 
 ##### Parameters
+| Field | Type| Description|
+|-------|-----|------------|
+| `id` | `number`| **Required**. The id of the todo|
 
 ##### Response
+
+```json
+  [{
+    "id": 1,
+    "name": "Example Todo",
+    "dueDate": "2015-12-31",
+    "completed": true,
+    "lapseTime": 30,
+    "parentId": 3
+  },
+  {
+    "id": 2,
+    "name": "Example Todo",
+    "dueDate": "2015-12-31",
+    "completed": true,
+    "lapseTime": 30,
+    "parentId": 3
+  }]
+```
 
 ### Create a subtask
 
@@ -162,9 +214,31 @@ GET /api/todos/:id/subtasks
 POST /api/todos/:id/subtasks
 ```
 
+##### Parameters
+| Field | Type| Description|
+|-------|-----|------------|
+| `id` | `number`| **Required**. The id of the todo|
+
 ##### Request
 
+| Field | Type| Description|
+|-------|-----|------------|
+| `name` | `string`| **Required**. The name of the todo|
+| `dueDate` | `date` | The due date |
+| `time` | `number` | The length of time it will take in minutes|
+
 ##### Response
+
+```json
+  {
+    "id": 2,
+    "name": "Example Todo",
+    "dueDate": "2015-12-31",
+    "completed": false,
+    "lapseTime": 30,
+    "parentId": 1
+  }
+```
 
 ### Get todo tags
 

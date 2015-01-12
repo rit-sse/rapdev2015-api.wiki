@@ -279,6 +279,11 @@ DELETE /api/events/:id/reminders
 |-------|-----|------------|
 | `id` | `number`| **Required**. The id of the event|
 
+##### Request
+| Field | Type| Description|
+|-------|-----|------------|
+| `reminderId` | `number`| **Required**. The id of the reminder|
+
 ##### Response
 ```json
 { }

@@ -8,6 +8,22 @@ GET /api/events
 
 ##### Response
 
+```json
+[{
+  "id": 1,
+  "name": "Example Event",
+  "startDate": "2015-01-31",
+  "endDate": "2015-02-28",
+  "description": "Event description"
+},
+{
+  "id": 2,
+  "name": "Example Event",
+  "startDate": "2015-01-31",
+  "endDate": "2015-02-28",
+  "description": "Event description"
+}]
+```
 
 ### Create an event
 
@@ -17,7 +33,24 @@ POST /api/events
 
 ##### Request
 
+| Field | Type| Description|
+|-------|-----|------------|
+| `name` | `string`| **Required**. The name of the event|
+| `startDate` | `datetime` | **Required**. The start date |
+| `endDate` | `datetime` | **Required**. The end date |
+| `description` | `string` | Description |
+
+
 ##### Response
+```json
+{
+  "id": 1,
+  "name": "Example Event",
+  "startDate": "2015-01-31",
+  "endDate": "2015-02-28",
+  "description": "Event description"
+}
+```
 
 ### Get an event
 
@@ -25,7 +58,23 @@ POST /api/events
 GET /api/events/:id
 ```
 
+##### Parameters
+
+| Field | Type| Description|
+|-------|-----|------------|
+| `id` | `number`| **Required**. The id of the event|
+
 ##### Response
+```json
+{
+  "id": 1,
+  "name": "Example Event",
+  "startDate": "2015-01-31",
+  "endDate": "2015-02-28",
+  "description": "Event description"
+}
+```
+
 
 ### Update an event
 
@@ -33,9 +82,32 @@ GET /api/events/:id
 PUT /api/events/:id
 ```
 
+##### Parameters
+
+| Field | Type| Description|
+|-------|-----|------------|
+| `id` | `number`| **Required**. The id of the event|
+
 ##### Request
 
+| Field | Type| Description|
+|-------|-----|------------|
+| `name` | `string`| **Required**. The name of the event|
+| `startDate` | `datetime` | **Required**. The start date |
+| `endDate` | `datetime` | **Required**. The end date |
+| `description` | `string` | Description |
+
+
 ##### Response
+```json
+{
+  "id": 1,
+  "name": "Example Event",
+  "startDate": "2015-01-31",
+  "endDate": "2015-02-28",
+  "description": "Event description"
+}
+```
 
 ### Delete an event
 
@@ -43,7 +115,17 @@ PUT /api/events/:id
 DELETE /api/events/:id
 ```
 
+##### Parameters
+
+| Field | Type| Description|
+|-------|-----|------------|
+| `id` | `number`| **Required**. The id of the event|
+
 ##### Response
+
+```json
+{ }
+```
 
 ### Invite someone to an event
 
@@ -51,9 +133,23 @@ DELETE /api/events/:id
 POST /api/events/:id/invite
 ```
 
+##### Parameters
+
+| Field | Type| Description|
+|-------|-----|------------|
+| `id` | `number`| **Required**. The id of the event|
+
 ##### Request
 
+| Field | Type| Description|
+|-------|-----|------------|
+| `email` | `string`| **Required**. The email of the user you are inviting |
+
 ##### Response
+
+```json
+{ }
+```
 
 ### Get event tags
 
@@ -61,25 +157,69 @@ POST /api/events/:id/invite
 GET /api/events/:id/tags
 ```
 
+##### Parameters
+| Field | Type| Description|
+|-------|-----|------------|
+| `id` | `number`| **Required**. The id of the event|
+
 ##### Response
 
-### Add tags to an event
+```json
+[{
+  "name": "Projects",
+  "color": "#0000FF"
+},
+{
+  "name": "School",
+  "color": "#00FF00"
+}]
+```
+
+### Add a tag to an event
 
 ```
-PUT /api/events/:id/tags
+PUT /api/events/:id/tags/add
 ```
+##### Parameters
+| Field | Type| Description|
+|-------|-----|------------|
+| `id` | `number`| **Required**. The id of the event|
 
 ##### Request
+| Field | Type| Description|
+|-------|-----|------------|
+| `tagId` | `number`| **Required**. The id of the event|
 
 ##### Response
 
-### Delete tags
+```json
+{
+  "added": true
+}
+```
+
+### Revove a tag to a event
 
 ```
-DELETE /api/events/:id/tags
+PUT /api/events/:id/tags/remove
 ```
+##### Parameters
+| Field | Type| Description|
+|-------|-----|------------|
+| `id` | `number`| **Required**. The id of the event|
+
+##### Request
+| Field | Type| Description|
+|-------|-----|------------|
+| `tagId` | `number`| **Required**. The id of the event|
 
 ##### Response
+
+```json
+{
+  "removed": true
+}
+```
 
 ### Get all reminders
 
@@ -87,17 +227,46 @@ DELETE /api/events/:id/tags
 GET /api/events/:id/reminders
 ```
 
+##### Parameters
+| Field | Type| Description|
+|-------|-----|------------|
+| `id` | `number`| **Required**. The id of the event|
+
 ##### Response
+
+```json
+[{
+  "type": "Email",
+  "minutesBefore": 30
+},
+{
+  "type": "Email",
+  "minutesBefore": 10
+}]
+```
 
 ### Create a reminder
 
 ```
 POST /api/events/:id/reminders
 ```
+##### Parameters
+| Field | Type| Description|
+|-------|-----|------------|
+| `id` | `number`| **Required**. The id of the event|
 
 ##### Request
+| Field | Type| Description|
+|-------|-----|------------|
+| `type` | `string`| **Required**. The type of reminder|
+| `minutesBefore` | `number`| **Required**. The minutes before the event for the reminder|
 
 ##### Response
+```json
+{
+  "added": true
+}
+```
 
 ### Delete a reminder
 
@@ -105,5 +274,12 @@ POST /api/events/:id/reminders
 DELETE /api/events/:id/reminders
 ```
 
-##### Response
+##### Parameters
+| Field | Type| Description|
+|-------|-----|------------|
+| `id` | `number`| **Required**. The id of the event|
 
+##### Response
+```json
+{ }
+```

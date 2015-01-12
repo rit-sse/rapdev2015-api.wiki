@@ -15,7 +15,7 @@ GET /api/todos
     "dueDate": "2015-12-31",
     "completed": true,
     "lapseTime": 30,
-    "parent_id": 2
+    "parentId": 2
   },
   {
     "id": 2,
@@ -23,7 +23,7 @@ GET /api/todos
     "dueDate": "2015-12-31",
     "completed": true,
     "lapseTime": 30,
-    "parent_id": 0
+    "parentId": 0
   }]
 ```
 
@@ -42,6 +42,7 @@ POST /api/todos
 | `time` | `number` | The length of time it will take in minutes|
 
 ##### Response
+
 ```json
   {
     "id": 1,
@@ -49,7 +50,7 @@ POST /api/todos
     "dueDate": "2015-12-31",
     "completed": false,
     "lapseTime": 30,
-    "parent_id": 0
+    "parentId": 0
   }
 ```
 
@@ -59,7 +60,24 @@ POST /api/todos
 GET /api/todos/:id
 ```
 
+#### Parameters
+
+| Field | Type| Description|
+|-------|-----|------------|
+| `id` | `number`| **Required**. The id of the todo|
+
 ##### Response
+
+```json
+  {
+    "id": 1,
+    "name": "Example Todo",
+    "dueDate": "2015-12-31",
+    "completed": true,
+    "lapseTime": 30,
+    "parentId": 2
+  }
+```
 
 ### Update an todo
 
@@ -67,9 +85,32 @@ GET /api/todos/:id
 PUT /api/todos/:id
 ```
 
+### Parameters
+
+| Field | Type| Description|
+|-------|-----|------------|
+| `id` | `number`| **Required**. The id of the todo|
+
 ##### Request
 
+| Field | Type| Description|
+|-------|-----|------------|
+| `name` | `string`| **Required**. The name of the todo|
+| `dueDate` | `date` | The due date |
+| `time` | `number` | The length of time it will take in minutes|
+
 ##### Response
+
+```json
+  {
+    "id": 1,
+    "name": "Example Todo",
+    "dueDate": "2015-12-31",
+    "completed": false,
+    "lapseTime": 30,
+    "parentId": 0
+  }
+```
 
 ### Delete an todo
 
@@ -77,7 +118,17 @@ PUT /api/todos/:id
 DELETE /api/todos/:id
 ```
 
+##### Parameters
+
+| Field | Type| Description|
+|-------|-----|------------|
+| `id` | `number`| **Required**. The id of the todo|
+
 ##### Response
+
+```json
+{ }
+```
 
 ### Complete a todo
 

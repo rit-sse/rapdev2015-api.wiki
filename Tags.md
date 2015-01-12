@@ -67,7 +67,7 @@ PUT /api/tags/:id
 
 | Field | Type| Description|
 |-------|-----|------------|
-| `id` | `number`| The id of the tag |
+| `id` | `number`| **Required**. The id of the tag |
 
 ##### Request
 
@@ -96,7 +96,7 @@ DELETE /api/tags/:id
 
 | Field | Type| Description|
 |-------|-----|------------|
-| `id` | `number`| The id of the tag |
+| `id` | `number`| **Required**. The id of the tag |
 
 ##### Response
 

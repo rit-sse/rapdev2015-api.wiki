@@ -59,7 +59,7 @@ POST /api/todos
 GET /api/todos/:id
 ```
 
-#### Parameters
+##### Parameters
 
 | Field | Type| Description|
 |-------|-----|------------|
@@ -265,7 +265,7 @@ GET /api/todos/:id/tags
 ### Add a tag to an todo
 
 ```
-PUT /api/todos/:id/tags/add
+POST /api/todos/:id/tags
 ```
 ##### Parameters
 | Field | Type| Description|
@@ -275,37 +275,33 @@ PUT /api/todos/:id/tags/add
 ##### Request
 | Field | Type| Description|
 |-------|-----|------------|
-| `tagId` | `number`| **Required**. The id of the todo|
+| `tagName` | `string`| **Required**. The name  of the tag|
 
 ##### Response
 
 ```json
 {
-  "added": true
+  "id": 1,
+  "name": "Example Tag",
+  "color": "ff8100"
 }
 ```
 
 ### Revove a tag to a todo
 
 ```
-PUT /api/todos/:id/tags/remove
+DELETE /api/todos/:id/tags/:name
 ```
 ##### Parameters
 | Field | Type| Description|
 |-------|-----|------------|
-| `id` | `number`| **Required**. The id of the todo|
-
-##### Request
-| Field | Type| Description|
-|-------|-----|------------|
-| `tagId` | `number`| **Required**. The id of the todo|
+| `id` | `number`| **Required**. The id of the todo
+| `name` | `string`| **Required**. The name of the tag url encoded |
 
 ##### Response
 
 ```json
-{
-  "removed": true
-}
+{ }
 ```
 
 ### Get all reminders

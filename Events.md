@@ -178,7 +178,7 @@ GET /api/events/:id/tags
 ### Add a tag to an event
 
 ```
-PUT /api/events/:id/tags/add
+POST /api/events/:id/tags
 ```
 ##### Parameters
 | Field | Type| Description|
@@ -188,37 +188,33 @@ PUT /api/events/:id/tags/add
 ##### Request
 | Field | Type| Description|
 |-------|-----|------------|
-| `tagId` | `number`| **Required**. The id of the event|
+| `tagName` | `string`| **Required**. The name  of the tag|
 
 ##### Response
 
 ```json
 {
-  "added": true
+  "id": 1,
+  "name": "Example Tag",
+  "color": "ff8100"
 }
 ```
 
 ### Revove a tag to a event
 
 ```
-PUT /api/events/:id/tags/remove
+DELETE /api/events/:id/tags/:name
 ```
 ##### Parameters
 | Field | Type| Description|
 |-------|-----|------------|
-| `id` | `number`| **Required**. The id of the event|
-
-##### Request
-| Field | Type| Description|
-|-------|-----|------------|
-| `tagId` | `number`| **Required**. The id of the event|
+| `id` | `number`| **Required**. The id of the event
+| `name` | `string`| **Required**. The name of tha tag url encoded |
 
 ##### Response
 
 ```json
-{
-  "removed": true
-}
+{ }
 ```
 
 ### Get all reminders

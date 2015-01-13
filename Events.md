@@ -186,6 +186,7 @@ POST /api/events/:id/tags
 | `id` | `number`| **Required**. The id of the event|
 
 ##### Request
+Array or single object of type
 | Field | Type| Description|
 |-------|-----|------------|
 | `name` | `string`| **Required**. The name  of the tag|

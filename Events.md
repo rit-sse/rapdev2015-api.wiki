@@ -188,7 +188,7 @@ POST /api/events/:id/tags
 ##### Request
 | Field | Type| Description|
 |-------|-----|------------|
-| `tagName` | `string`| **Required**. The name  of the tag|
+| `name` | `string`| **Required**. The name  of the tag|
 
 ##### Response
 
@@ -200,7 +200,7 @@ POST /api/events/:id/tags
 }
 ```
 
-### Revove a tag to a event
+### Remove a tag to a event
 
 ```
 DELETE /api/events/:id/tags/:name
@@ -212,7 +212,7 @@ DELETE /api/events/:id/tags/:name
 | `name` | `string`| **Required**. The name of tha tag url encoded |
 
 ##### Response
-
+Status Code: 204
 ```json
 { }
 ```

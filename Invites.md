@@ -8,7 +8,7 @@ POST /api/invites/:id/accept
 
 | Field | Type| Description|
 |-------|-----|------------|
-| `id` | `number`| **Required**. The id of the todo|
+| `id` | `number`| **Required**. The id of the invite|
 
 ##### Response
 
@@ -25,7 +25,7 @@ POST /api/invites/:id/decline
 
 | Field | Type| Description|
 |-------|-----|------------|
-| `id` | `number`| **Required**. The id of the todo|
+| `id` | `number`| **Required**. The id of the invite|
 
 ##### Response
 
